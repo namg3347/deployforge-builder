@@ -1,15 +1,11 @@
 #!/bin/bash
 
-echo "====================================="
-echo " DeployForge Builder Started"
-echo "====================================="
-
-echo "Current Directory:"
-pwd
+echo "[INFO]====================================="
+echo "[INFO]DeployForge Builder Started"
+echo "[INFO]====================================="
 echo
 
-
-echo "Installed Versions"
+echo "[INFO]Installed Versions"
 echo
 
 node -v
@@ -20,30 +16,32 @@ echo
 #CLONING--------------------------------------
 set -e
 set -o pipefail
-echo "CLONING..."
+echo "[INFO]CLONING..."
 echo
 if [ -z "${REPO_URL}" ]; then
-    echo "REPO_URL environment variable is not set"
+    echo "[ERROR]The url of repository is not set as an environment variable"
     exit 1
 fi
 echo
 git clone --depth 1 "${REPO_URL}" .
 
 rm -rf .git
+
+echo "[INFO]Checking .git..."
 echo
 
 #INSTALLING------------------------------------
 
-echo "INSTALLING..."
+echo "[INFO]INSTALLING..."
 npm install
 echo
 
 #BUILDING--------------------------------------
 
-echo "BUILDING..."
+echo "[INFO]BUILDING..."
 echo
 if [ -z "${BUILD_COMMAND}" ]; then
-    echo "BUILD_COMMAND environment variable is not set"
+    echo "[ERROR]Build command for the repository is not set as an environment variable"
     exit 1
 fi
 echo
@@ -51,16 +49,16 @@ eval "${BUILD_COMMAND}"
 echo
 
 #VERIFYING------------------------------------------
-echo "VERIFYING..."
+echo "[INFO]VERIFYING..."
 echo
 if [ -d "${OUTPUT_DIR}" ]; then
-  echo "found output directory"
+  echo "[INFO]found output directory"
 else
-  echo "output directory not found"
+  echo "[ERROR]output directory not found or isn't set as an environment variable"
   echo
-  echo "Builder failed"
+  echo "[ERROR]Builder failed"
   exit 1
 fi
 echo
 
-echo "Builder finished successfully."
+echo "[INFO]Builder finished successfully."
